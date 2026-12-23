@@ -36,7 +36,7 @@ def _appid(value: int) -> int:
 
 def _client() -> httpx.Client:
     return httpx.Client(timeout=httpx.Timeout(15, connect=6),
-                        headers={"User-Agent": "GameSentimentIntelligence/1.0"})
+                        headers={"User-Agent": "SteamReviewSentimentAnalysis/1.0"})
 
 
 def _read(client: httpx.Client, url: str, **params) -> dict:

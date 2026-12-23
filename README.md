@@ -1,4 +1,4 @@
-# Game Sentiment Intelligence
+# Steam Review Sentiment Analysis
 
 **Can complaints in Steam reviews warn us that fewer players will recommend a game next week?**
 
@@ -19,15 +19,15 @@ Type a Steam game name, App ID or store link. The local dashboard shows the week
 With Python 3.11 in a fresh virtual environment, the saved aggregates need only NumPy. The replay runs offline after installation and requires no GPU or model download.
 
 ```shell
-git clone https://github.com/EdwardLai32/Game-Sentiment-Intelligence.git
-cd Game-Sentiment-Intelligence
+git clone https://github.com/EdwardLai32/Steam-Review-Sentiment-Analysis.git
+cd Steam-Review-Sentiment-Analysis
 python -m pip install numpy==2.2.6
 python tools/replay.py
 ```
 
 ## Launch
 
-To score fresh reviews, use a launcher below from the cloned project or an extracted [source ZIP](https://github.com/EdwardLai32/Game-Sentiment-Intelligence/archive/refs/heads/main.zip).
+To score fresh reviews, use a launcher below from the cloned project or an extracted [source ZIP](https://github.com/EdwardLai32/Steam-Review-Sentiment-Analysis/archive/refs/heads/main.zip).
 
 - **Windows with NVIDIA.** Open **Start Windows.cmd** in this directory. The included launcher reuses the local Python environment. A new installation needs Python 3.11 and a current NVIDIA driver. Allow several GB for the CUDA wheel and model. The first run downloads dependencies.
 - **Apple Silicon.** Open **Mac.command** from the project directory or run `/bin/bash ./Mac.command`. Native PyTorch uses Metal on supported Macs. See the [Mac and Docker guide](docs/mac.md) for Intel support and how to move history.

@@ -1,4 +1,4 @@
-name: game-sentiment-intelligence
+name: steam-review-sentiment-analysis
 services:
   dashboard:
     build: .

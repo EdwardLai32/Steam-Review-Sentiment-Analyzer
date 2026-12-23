@@ -26,7 +26,7 @@ def main():
         return
     try:
         with urllib.request.urlopen(url + "/openapi.json", timeout=5) as res:
-            if json.load(res)["info"]["title"] != "Game Sentiment Intelligence":
+            if json.load(res)["info"]["title"] != "Steam Review Sentiment Analysis":
                 raise ValueError("Different application")
     except (OSError, ValueError, KeyError) as exc:
         raise SystemExit(f"Port {port} is in use. Set GSI_PORT to another number.") from exc

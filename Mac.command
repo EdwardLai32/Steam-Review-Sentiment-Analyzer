@@ -60,5 +60,5 @@ fi
 echo "Checking PyTorch and project dependencies..."
 "$uv_bin" pip install --python "$python_bin" 'torch==2.9.1'
 "$uv_bin" pip install --python "$python_bin" -r requirements.txt
-echo "Starting Game Sentiment Intelligence. Press Control-C here to stop."
+echo "Starting Steam Review Sentiment Analysis. Press Control-C here to stop."
 exec "$python_bin" -m gsi.web

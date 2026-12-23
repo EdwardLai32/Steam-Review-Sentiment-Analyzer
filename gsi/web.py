@@ -86,7 +86,7 @@ async def lifespan(_app):
             await task
 
 
-app = FastAPI(title="Game Sentiment Intelligence", lifespan=lifespan, version=__version__)
+app = FastAPI(title="Steam Review Sentiment Analysis", lifespan=lifespan, version=__version__)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]", "testserver"])
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
