@@ -1,4 +1,4 @@
-# Connect an assistant to Steam Review Sentiment Analysis
+# Connect an assistant to Steam Review Sentiment Analyzer
 
 The project includes two local Model Context Protocol (MCP) servers. Both communicate through standard input and output. Your assistant launches them when needed. You can use the dashboard and CLI independently.
 
@@ -27,12 +27,12 @@ Use the [Codex MCP settings](https://developers.openai.com/codex/mcp/) or edit `
 
 ```toml
 [mcp_servers.gsi_reports]
-command = 'C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/.venv/Scripts/python.exe'
-args = ['C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/run_mcp.py', 'reports']
+command = 'C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/.venv/Scripts/python.exe'
+args = ['C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/run_mcp.py', 'reports']
 
 [mcp_servers.gsi_steam]
-command = 'C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/.venv/Scripts/python.exe'
-args = ['C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/run_mcp.py', 'steam']
+command = 'C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/.venv/Scripts/python.exe'
+args = ['C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/run_mcp.py', 'steam']
 tool_timeout_sec = 600
 ```
 
@@ -40,12 +40,12 @@ tool_timeout_sec = 600
 
 ```toml
 [mcp_servers.gsi_reports]
-command = '/Users/yourname/Downloads/Steam Review Sentiment Analysis/.venv/bin/python'
-args = ['/Users/yourname/Downloads/Steam Review Sentiment Analysis/run_mcp.py', 'reports']
+command = '/Users/yourname/Downloads/Steam Review Sentiment Analyzer/.venv/bin/python'
+args = ['/Users/yourname/Downloads/Steam Review Sentiment Analyzer/run_mcp.py', 'reports']
 
 [mcp_servers.gsi_steam]
-command = '/Users/yourname/Downloads/Steam Review Sentiment Analysis/.venv/bin/python'
-args = ['/Users/yourname/Downloads/Steam Review Sentiment Analysis/run_mcp.py', 'steam']
+command = '/Users/yourname/Downloads/Steam Review Sentiment Analyzer/.venv/bin/python'
+args = ['/Users/yourname/Downloads/Steam Review Sentiment Analyzer/run_mcp.py', 'steam']
 env = { PYTORCH_ENABLE_MPS_FALLBACK = "1" }
 tool_timeout_sec = 600
 ```
@@ -60,12 +60,12 @@ Use the [local server configuration](https://modelcontextprotocol.io/docs/develo
 {
   "mcpServers": {
     "gsi_reports": {
-      "command": "C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/.venv/Scripts/python.exe",
-      "args": ["C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/run_mcp.py", "reports"]
+      "command": "C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/.venv/Scripts/python.exe",
+      "args": ["C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/run_mcp.py", "reports"]
     },
     "gsi_steam": {
-      "command": "C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/.venv/Scripts/python.exe",
-      "args": ["C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analysis/run_mcp.py", "steam"]
+      "command": "C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/.venv/Scripts/python.exe",
+      "args": ["C:/Users/yourname/Documents/Projects/Steam Review Sentiment Analyzer/run_mcp.py", "steam"]
     }
   }
 }
@@ -77,12 +77,12 @@ Use the [local server configuration](https://modelcontextprotocol.io/docs/develo
 {
   "mcpServers": {
     "gsi_reports": {
-      "command": "/Users/yourname/Downloads/Steam Review Sentiment Analysis/.venv/bin/python",
-      "args": ["/Users/yourname/Downloads/Steam Review Sentiment Analysis/run_mcp.py", "reports"]
+      "command": "/Users/yourname/Downloads/Steam Review Sentiment Analyzer/.venv/bin/python",
+      "args": ["/Users/yourname/Downloads/Steam Review Sentiment Analyzer/run_mcp.py", "reports"]
     },
     "gsi_steam": {
-      "command": "/Users/yourname/Downloads/Steam Review Sentiment Analysis/.venv/bin/python",
-      "args": ["/Users/yourname/Downloads/Steam Review Sentiment Analysis/run_mcp.py", "steam"],
+      "command": "/Users/yourname/Downloads/Steam Review Sentiment Analyzer/.venv/bin/python",
+      "args": ["/Users/yourname/Downloads/Steam Review Sentiment Analyzer/run_mcp.py", "steam"],
       "env": {"PYTORCH_ENABLE_MPS_FALLBACK": "1"}
     }
   }
@@ -94,7 +94,7 @@ Use the [local server configuration](https://modelcontextprotocol.io/docs/develo
 If you use [Docker on Mac](mac.md), start the dashboard first and leave it running. Set the MCP client's command to the absolute path shown by `command -v docker` in Terminal. For arguments use the following array after replacing the username. Change the last item to `steam` for the online server.
 
 ```json
-["compose", "-f", "/Users/yourname/Downloads/Steam Review Sentiment Analysis/compose.yaml", "exec", "-T", "dashboard", "python", "-m", "gsi.mcp_server", "reports"]
+["compose", "-f", "/Users/yourname/Downloads/Steam Review Sentiment Analyzer/compose.yaml", "exec", "-T", "dashboard", "python", "-m", "gsi.mcp_server", "reports"]
 ```
 
 This runs the server in the existing CPU container and reads the same reports as its dashboard. The [Compose -T option](https://docs.docker.com/reference/cli/docker/compose/exec) keeps the protocol stream free of terminal formatting.

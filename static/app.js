@@ -65,7 +65,7 @@ $("saved").onclick = () => {
 $("export").onclick = () => {
   const link = element("a");
   link.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type:"application/json"}));
-  link.download = "steam-review-sentiment-analysis-" + report.appid + "-" + report.analyzed_at.slice(0,10) + ".json";
+  link.download = "steam-review-sentiment-analyzer-" + report.appid + "-" + report.analyzed_at.slice(0,10) + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1500);
 };
@@ -447,7 +447,7 @@ function render(data) {
   const {weekly,forecast:f,summary:s} = data;
   const last = weekly.at(-1);
   report = data;
-  document.title = data.name + " · Steam Review Sentiment Analysis";
+  document.title = data.name + " · Steam Review Sentiment Analyzer";
   $("welcome").hidden = $("starter").hidden = $("engine").hidden = true;
   $("report").hidden = $("nav").hidden = false;
   put("game",data.name);

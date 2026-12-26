@@ -1,21 +1,21 @@
-# Run Steam Review Sentiment Analysis on a Mac
+# Run Steam Review Sentiment Analyzer on a Mac
 
 ## Transfer your project
 
-1. On Windows, copy `dist\Steam-Review-Sentiment-Analysis.zip` to the Mac using a USB drive or private file transfer.
-2. Put the ZIP in Downloads on the Mac and double-click it in Finder. Move the extracted **Steam Review Sentiment Analysis** folder to its permanent location before setup. The commands below assume it stays in Downloads.
+1. On Windows, copy `dist\Steam-Review-Sentiment-Analyzer.zip` to the Mac using a USB drive or private file transfer.
+2. Put the ZIP in Downloads on the Mac and double-click it in Finder. Move the extracted **Steam Review Sentiment Analyzer** folder to its permanent location before setup. The commands below assume it stays in Downloads.
 3. Use the native launcher for Apple Silicon. Choose Docker for Intel Macs or for a self-contained CPU environment.
 
 The ZIP contains editable source and the fixed pilot inputs. Windows virtual environments and CUDA packages are machine-specific and stay behind. Each Mac downloads its own dependencies and model weights.
 
-**To bring the saved dashboards too**, transfer `dist\Steam-Review-Sentiment-Analysis-private.zip` instead. This archive includes a consistent SQLite snapshot of the native app with short public review excerpts. Extract it into a fresh directory. Keep it private. After more analyses on Windows, rebuild this version from the project folder with `.venv\Scripts\python.exe tools\package.py --include-history`. The two computers then maintain independent copies. The Docker fallback uses its own empty named volume.
+**To bring the saved dashboards too**, transfer `dist\Steam-Review-Sentiment-Analyzer-private.zip` instead. This archive includes a consistent SQLite snapshot of the native app with short public review excerpts. Extract it into a fresh directory. Keep it private. After more analyses on Windows, rebuild this version from the project folder with `.venv\Scripts\python.exe tools\package.py --include-history`. The two computers then maintain independent copies. The Docker fallback uses its own empty named volume.
 
 ## Apple Silicon
 
 Use a current macOS release, preferably macOS 14 or later. Open **Mac.command** in Finder or run these commands from Terminal after reviewing the script.
 
 ```bash
-cd "$HOME/Downloads/Steam Review Sentiment Analysis"
+cd "$HOME/Downloads/Steam Review Sentiment Analyzer"
 chmod +x Mac.command
 /bin/bash ./Mac.command
 ```
@@ -31,7 +31,7 @@ To edit the project, open the extracted folder in your editor and select `.venv/
 Install [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/), start it, and run the following in Terminal.
 
 ```bash
-cd "$HOME/Downloads/Steam Review Sentiment Analysis"
+cd "$HOME/Downloads/Steam Review Sentiment Analyzer"
 docker compose up --build
 ```
 

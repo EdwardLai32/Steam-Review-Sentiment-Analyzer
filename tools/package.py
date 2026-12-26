@@ -8,7 +8,7 @@ import tempfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "Steam Review Sentiment Analysis/"
+PREFIX = "Steam Review Sentiment Analyzer/"
 BASE = [".dockerignore", ".gitattributes", ".gitignore", "Dockerfile", "Mac.command",
         "README.md", "Start Windows.cmd", "Stop Windows.cmd", "compose.yaml",
         "requirements.txt", "run_mcp.py", "examples/pilot.json", "docs/dashboard.png",
@@ -34,7 +34,7 @@ def main():
     target = ROOT / "dist"
     target.mkdir(exist_ok=True)
     suffix = "-private" if args.include_history else ""
-    output = target / ("Steam-Review-Sentiment-Analysis" + suffix + ".zip")
+    output = target / ("Steam-Review-Sentiment-Analyzer" + suffix + ".zip")
     with tempfile.TemporaryDirectory(dir=target) as tmp:
         arc = Path(tmp) / output.name
         with ZipFile(arc, "w") as archive:

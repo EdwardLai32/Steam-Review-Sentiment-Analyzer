@@ -1,4 +1,4 @@
-name: steam-review-sentiment-analysis
+name: steam-review-sentiment-analyzer
 services:
   dashboard:
     build: .

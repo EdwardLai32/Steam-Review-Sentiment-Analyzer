@@ -25,7 +25,7 @@ if errorlevel 1 goto failed
 "%V%\uv.exe" pip install --python "%V%\python.exe" -r requirements.txt
 if errorlevel 1 goto failed
 :run
-echo Steam Review Sentiment Analysis at http://127.0.0.1:8765
+echo Steam Review Sentiment Analyzer at http://127.0.0.1:8765
 echo If this window stays open, press Ctrl+C here to stop.
 "%V%\python.exe" -m gsi.control start
 if errorlevel 1 goto failed
